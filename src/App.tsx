@@ -53,8 +53,13 @@ export function App() {
     };
   }, [reducedMotion]);
 
+  const basename =
+    import.meta.env.BASE_URL === '/'
+      ? '/'
+      : import.meta.env.BASE_URL.replace(/\/+$/, '');
+
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <div className="relative min-h-screen bg-obsidian-950 text-bone-50">
         <CustomCursor />
         <Navbar />

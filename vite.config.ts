@@ -2,7 +2,12 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 
+const rawBase = (process.env.VITE_BASE_PATH || '/').trim();
+const trimmedBase = rawBase.replace(/^\/+|\/+$/g, '');
+const base = trimmedBase ? `/${trimmedBase}/` : '/';
+
 export default defineConfig({
+  base,
   plugins: [react()],
   resolve: {
     alias: {

@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #050608;
+    --bg-elevated: #0d1017;
+    --text-primary: #f8fafc;
+    --text-muted: #8b97ab;
+    --accent-titanium: #38bdf8;
+    --accent-champagne: #d8b37c;
+  }
+
+  html {
+    background-color: #050608;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #050608;
+    color: #f8fafc;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050608;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1b2030;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2b344d;
+  }
+}
+
+@layer utilities {
+  .font-editorial {
+    font-family: 'Syne', system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  .surface-panel {
+    background: linear-gradient(
+      145deg,
+      rgba(19, 23, 34, 0.72) 0%,
+      rgba(10, 12, 18, 0.88) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow:
+      0 24px 60px -24px rgba(0, 0, 0, 0.75),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .surface-glass {
+    background: rgba(13, 16, 23, 0.68);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .text-gradient-bone {
+    background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-titanium {
+    background: linear-gradient(135deg, #f8fafc 0%, #7dd3fc 55%, #d8b37c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

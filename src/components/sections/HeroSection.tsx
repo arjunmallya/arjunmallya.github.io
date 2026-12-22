@@ -1,4 +1,4 @@
-import { ArrowDown, Github, Instagram, Linkedin } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { SITE_CONFIG } from '@/data/profile';
 
 export function HeroSection() {
@@ -48,51 +48,6 @@ export function HeroSection() {
                 <span>Explore My Work</span>
                 <ArrowDown className="h-4 w-4" />
               </button>
-            </div>
-
-            {/* Social Links & Core Roles */}
-            <div className="mt-10 flex flex-col gap-4 border-t border-[#E2E8F0] pt-6 sm:flex-row sm:items-center sm:gap-6">
-              <div className="flex items-center gap-2.5">
-                {[
-                  {
-                    href: SITE_CONFIG.contact.github,
-                    label: 'GitHub',
-                    icon: Github,
-                  },
-                  {
-                    href: SITE_CONFIG.contact.linkedin,
-                    label: 'LinkedIn',
-                    icon: Linkedin,
-                  },
-                  {
-                    href: SITE_CONFIG.contact.instagram,
-                    label: 'Instagram',
-                    icon: Instagram,
-                  },
-                ].map((social) => {
-                  const Icon = social.icon;
-                  return (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={social.label}
-                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#475569] shadow-sm transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#2563EB]"
-                    >
-                      <Icon className="h-4 w-4" />
-                    </a>
-                  );
-                })}
-              </div>
-
-              <div className="hidden h-5 w-px bg-[#CBD5E1] sm:block" />
-
-              <div className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-[#475569]">
-                {SITE_CONFIG.identities.map((identity) => (
-                  <span key={identity}>{identity}</span>
-                ))}
-              </div>
             </div>
           </div>
 

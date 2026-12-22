@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { SKILL_GROUPS } from '@/data/skills';
 
 export function SkillsSection() {
@@ -21,19 +20,19 @@ export function SkillsSection() {
   return (
     <section
       id="expertise"
-      className="relative border-t border-white/[0.06] bg-obsidian-950 py-24 sm:py-32"
+      className="border-b border-[#E2E8F0] bg-[#F4F7FB] py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="gsap-reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-titanium-300">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB]">
               03 / Technology Architecture
             </p>
-            <h2 className="font-editorial mt-3 text-3xl font-bold leading-[1.08] text-bone-50 sm:text-5xl">
+            <h2 className="font-editorial mt-3 text-3xl font-bold leading-[1.12] text-[#0F172A] sm:text-4xl lg:text-5xl">
               Production Stack &amp; Connected Capabilities.
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-bone-400">
+          <p className="max-w-md text-sm leading-relaxed text-[#475569]">
             Select or hover any layer to trace how frontend interfaces, backend
             services, databases, AI orchestration, and cloud infrastructure
             connect in production.
@@ -41,23 +40,23 @@ export function SkillsSection() {
         </div>
 
         {/* Interactive Connection Telemetry Bar */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-obsidian-900/75 px-5 py-3.5">
-          <div className="flex items-center gap-3">
-            <span className="h-2 w-2 rounded-full bg-titanium-400" />
-            <span className="font-mono text-xs text-bone-200">
+        <div className="mt-8 flex flex-col justify-between gap-3 rounded-xl border border-[#BFDBFE] bg-white px-4 py-3.5 shadow-sm sm:flex-row sm:items-center sm:px-5">
+          <div className="flex items-start gap-3 sm:items-center">
+            <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#2563EB] sm:mt-0" />
+            <span className="font-mono text-xs text-[#0F172A]">
               {hoveredTech
                 ? `${hoveredTech.name} (${hoveredTech.groupTitle}) — ${hoveredTech.role}`
                 : `${activeGroup.title} Layer — ${activeGroup.description}`}
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-bone-400">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
             <span>Bridges:</span>
             {highlightedGroups.map((gid) => {
               const target = SKILL_GROUPS.find((g) => g.id === gid);
               return (
                 <span
                   key={gid}
-                  className="rounded-md border border-titanium-400/30 bg-titanium-400/10 px-2 py-0.5 text-titanium-300"
+                  className="rounded-md border border-[#BFDBFE] bg-[#EFF6FF] px-2 py-0.5 font-medium text-[#1D4ED8]"
                 >
                   {target?.title ?? gid}
                 </span>
@@ -66,48 +65,44 @@ export function SkillsSection() {
           </div>
         </div>
 
-        {/* 5-Layer Interactive Architecture Grid */}
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {/* 5-Layer Architecture Grid */}
+        <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {SKILL_GROUPS.map((group, idx) => {
             const isSelected = activeGroupId === group.id;
             const isConnected = highlightedGroups.includes(group.id);
-            const isTitanium = group.accent === 'titanium';
+            const isBlue = group.accent === 'titanium';
 
             return (
-              <motion.div
+              <div
                 key={group.id}
                 onClick={() => setActiveGroupId(group.id)}
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.25 }}
-                className={`group relative cursor-pointer rounded-3xl border p-6 transition-all duration-300 ${
-                  idx === 3 ? 'lg:col-span-2' : ''
+                className={`group cursor-pointer rounded-2xl border p-6 transition-all ${
+                  idx === 3 ? 'md:col-span-2 lg:col-span-2' : ''
                 } ${
                   isSelected
-                    ? isTitanium
-                      ? 'border-titanium-400/50 bg-obsidian-900 shadow-[0_20px_50px_-24px_rgba(56,189,248,0.25)]'
-                      : 'border-champagne-400/50 bg-obsidian-900 shadow-[0_20px_50px_-24px_rgba(216,179,124,0.22)]'
+                    ? 'border-[#2563EB] bg-white shadow-[0_12px_32px_-16px_rgba(37,99,235,0.22)] ring-1 ring-[#2563EB]/20'
                     : isConnected
-                      ? 'border-white/20 bg-obsidian-900/80'
-                      : 'border-white/[0.07] bg-obsidian-900/45 hover:border-white/15'
+                      ? 'border-[#93C5FD] bg-white shadow-sm'
+                      : 'border-[#E2E8F0] bg-white/85 hover:border-[#93C5FD] hover:bg-white'
                 }`}
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-bone-500">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
                       Layer 0{idx + 1}
                     </span>
-                    <h3 className="font-editorial mt-1 text-xl font-bold text-bone-50">
+                    <h3 className="font-editorial mt-1 text-xl font-bold text-[#0F172A]">
                       {group.title}
                     </h3>
                   </div>
                   <span
-                    className={`mt-1 h-2.5 w-2.5 rounded-full transition-transform duration-300 ${
-                      isSelected || isConnected ? 'scale-125' : 'opacity-40'
-                    } ${isTitanium ? 'bg-titanium-400' : 'bg-champagne-400'}`}
+                    className={`mt-1 h-2.5 w-2.5 rounded-full ${
+                      isSelected || isConnected ? 'opacity-100' : 'opacity-40'
+                    } ${isBlue ? 'bg-[#2563EB]' : 'bg-[#0284C7]'}`}
                   />
                 </div>
 
-                <p className="mt-2.5 text-xs leading-relaxed text-bone-400">
+                <p className="mt-2.5 text-xs leading-relaxed text-[#475569]">
                   {group.description}
                 </p>
 
@@ -134,16 +129,14 @@ export function SkillsSection() {
                         })
                       }
                       onBlur={() => setHoveredTech(null)}
-                      className="group/pill flex items-center gap-2 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-left transition-all hover:border-titanium-400/50 hover:bg-titanium-400/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-titanium-400"
+                      className="flex min-h-[38px] items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-left text-xs font-medium text-[#0F172A] transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-white/30 transition-colors group-hover/pill:bg-titanium-300" />
-                      <span className="text-xs font-medium text-bone-100">
-                        {tech.name}
-                      </span>
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+                      <span>{tech.name}</span>
                     </button>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

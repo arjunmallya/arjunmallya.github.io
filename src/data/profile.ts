@@ -4,17 +4,15 @@ export const SITE_CONFIG = {
   eyebrow: 'FULL STACK DEVELOPER / AI AUTOMATION SPECIALIST',
   headline: "Engineering Digital Experiences. Automating What's Next.",
   subheadline:
-    'I build intelligent automation systems, scalable web applications, and digital products that turn complex ideas into powerful solutions.',
-  availabilityText: 'Available for select projects & engineering collaborations',
-  location: 'India · Remote Worldwide',
+    'I build intelligent automation systems, scalable web applications, and digital products that turn complex problems into practical software solutions.',
+  availabilityText: 'Open to Full Stack & AI Automation Roles',
+  location: 'India · Open to Remote & Relocation',
   siteUrl: 'https://arjunmallyav.dev',
   contact: {
-    // Update with your preferred live contact channels
-    email: 'contact@arjunmallyav.dev',
-    whatsappNumber: '919000000000',
-    whatsappPrefill:
-      "Hi Arjun, I'd like to discuss building an AI automation or web product.",
-    linkedin: 'https://www.linkedin.com/in/arjun-mallya-v',
+    email: 'arjunmallya796@gmail.com',
+    phone: '7090405865',
+    phoneHref: 'tel:+917090405865',
+    linkedin: 'https://www.linkedin.com/in/arjunmallyaofficial',
     github: 'https://github.com/arjunmallyav',
     instagram: 'https://www.instagram.com/arjunmallyav',
   },

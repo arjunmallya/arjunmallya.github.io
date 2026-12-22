@@ -1,25 +1,7 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Github, Instagram, Linkedin } from 'lucide-react';
+import { ArrowDown, Github, Instagram, Linkedin } from 'lucide-react';
 import { SITE_CONFIG } from '@/data/profile';
-import { MagneticButton } from '@/components/ui/MagneticButton';
-import { SceneBoundary } from '@/components/three/SceneBoundary';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
-
-const HeroScene = lazy(() => import('@/components/three/HeroScene'));
 
 export function HeroSection() {
-  const isMobile = useMediaQuery('(max-width: 768px)');
-  const reducedMotion = usePrefersReducedMotion();
-  const [mountScene, setMountScene] = useState(false);
-
-  useEffect(() => {
-    // Defer WebGL scene mount slightly after initial paint for fast FCP
-    const timer = window.setTimeout(() => setMountScene(true), 80);
-    return () => window.clearTimeout(timer);
-  }, []);
-
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -27,149 +9,122 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-obsidian-950 pt-24 pb-16"
+      className="relative overflow-hidden border-b border-[#E2E8F0] bg-gradient-to-b from-white via-white to-[#F4F7FB] py-12 sm:py-16 lg:py-24"
     >
-      {/* Subtle architectural radial glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,rgba(56,189,248,0.11),transparent_55%),radial-gradient(ellipse_at_20%_80%,rgba(216,179,124,0.06),transparent_50%)]"
+        className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#DBEAFE]/50 blur-3xl"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-grid-subtle bg-[length:48px_48px] opacity-45 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]"
-      />
-
-      {/* Lazy-Loaded 3D Hero Canvas */}
-      {mountScene && (
-        <SceneBoundary>
-          <Suspense fallback={null}>
-            <HeroScene isMobile={isMobile} reducedMotion={reducedMotion} />
-          </Suspense>
-        </SceneBoundary>
-      )}
-
-      {/* Editorial Content */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div className="max-w-3xl">
-          {/* Availability + Eyebrow */}
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-6 flex flex-wrap items-center gap-3"
-          >
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-obsidian-900/80 px-3.5 py-1.5 text-xs font-medium text-bone-200 backdrop-blur-md">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-              </span>
-              {SITE_CONFIG.availabilityText}
-            </span>
-          </motion.div>
-
-          <motion.p
-            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="font-mono text-xs uppercase tracking-[0.22em] text-titanium-300"
-          >
-            {SITE_CONFIG.eyebrow}
-          </motion.p>
-
-          <motion.h1
-            initial={reducedMotion ? false : { opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="font-editorial mt-4 text-4xl font-extrabold leading-[1.03] text-bone-50 sm:text-6xl lg:text-[4.25rem]"
-          >
-            Engineering Digital Experiences.{' '}
-            <span className="text-gradient-titanium">
-              Automating What&apos;s Next.
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-bone-200/85 sm:text-lg"
-          >
-            {SITE_CONFIG.subheadline}
-          </motion.p>
-
-          {/* Primary & Secondary CTAs */}
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-9 flex flex-wrap items-center gap-4"
-          >
-            <MagneticButton
-              onClick={() => scrollTo('projects')}
-              className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-bone-50 px-7 py-3.5 text-sm font-semibold text-obsidian-950 transition-all hover:bg-titanium-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-titanium-400"
-            >
-              <span>Explore My Work</span>
-              <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-            </MagneticButton>
-
-            <MagneticButton
-              onClick={() => scrollTo('contact')}
-              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/15 bg-obsidian-900/75 px-7 py-3.5 text-sm font-medium text-bone-100 backdrop-blur-md transition-all hover:border-titanium-400/50 hover:bg-obsidian-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-titanium-400"
-            >
-              <span>Let&apos;s Build Something</span>
-              <ArrowUpRight className="h-4 w-4 text-titanium-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </MagneticButton>
-          </motion.div>
-
-          {/* Social Links & Identity Bar */}
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.45 }}
-            className="mt-12 flex flex-wrap items-center gap-6 border-t border-white/10 pt-6"
-          >
-            <div className="flex items-center gap-3">
-              {[
-                {
-                  href: SITE_CONFIG.contact.github,
-                  label: 'GitHub',
-                  icon: Github,
-                },
-                {
-                  href: SITE_CONFIG.contact.linkedin,
-                  label: 'LinkedIn',
-                  icon: Linkedin,
-                },
-                {
-                  href: SITE_CONFIG.contact.instagram,
-                  label: 'Instagram',
-                  icon: Instagram,
-                },
-              ].map((social) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={social.label}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-bone-400 transition-colors hover:border-titanium-400/40 hover:text-bone-50"
-                  >
-                    <Icon className="h-4 w-4" />
-                  </a>
-                );
-              })}
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Introduction */}
+          <div className="order-2 lg:order-1 lg:col-span-7">
+            {/* Availability Status */}
+            <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-3.5 py-1.5 text-xs font-medium text-[#1D4ED8]">
+              <span className="h-2 w-2 rounded-full bg-[#2563EB]" />
+              <span>{SITE_CONFIG.availabilityText}</span>
             </div>
 
-            <div className="h-4 w-px bg-white/10 hidden sm:block" />
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB]">
+              {SITE_CONFIG.eyebrow}
+            </p>
 
-            <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-bone-400">
-              {SITE_CONFIG.identities.map((identity) => (
-                <span key={identity}>{identity}</span>
-              ))}
+            <h1 className="font-editorial mt-4 text-3xl font-extrabold leading-[1.1] text-[#0F172A] sm:text-5xl lg:text-[3.5rem]">
+              Engineering Digital Experiences.{' '}
+              <span className="text-[#2563EB]">Automating What&apos;s Next.</span>
+            </h1>
+
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#475569] sm:text-lg">
+              {SITE_CONFIG.subheadline}
+            </p>
+
+            {/* Primary CTA */}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <button
+                type="button"
+                onClick={() => scrollTo('projects')}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-[#2563EB]/25 transition-colors hover:bg-[#1D4ED8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+              >
+                <span>Explore My Work</span>
+                <ArrowDown className="h-4 w-4" />
+              </button>
             </div>
-          </motion.div>
+
+            {/* Social Links & Core Roles */}
+            <div className="mt-10 flex flex-col gap-4 border-t border-[#E2E8F0] pt-6 sm:flex-row sm:items-center sm:gap-6">
+              <div className="flex items-center gap-2.5">
+                {[
+                  {
+                    href: SITE_CONFIG.contact.github,
+                    label: 'GitHub',
+                    icon: Github,
+                  },
+                  {
+                    href: SITE_CONFIG.contact.linkedin,
+                    label: 'LinkedIn',
+                    icon: Linkedin,
+                  },
+                  {
+                    href: SITE_CONFIG.contact.instagram,
+                    label: 'Instagram',
+                    icon: Instagram,
+                  },
+                ].map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={social.label}
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#475569] shadow-sm transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#2563EB]"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  );
+                })}
+              </div>
+
+              <div className="hidden h-5 w-px bg-[#CBD5E1] sm:block" />
+
+              <div className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-[#475569]">
+                {SITE_CONFIG.identities.map((identity) => (
+                  <span key={identity}>{identity}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right (Desktop) / Top (Mobile): Dedicated Profile Photo Frame */}
+          <div className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
+            <div className="w-full max-w-[260px] sm:max-w-[310px] lg:max-w-[380px]">
+              <div className="overflow-hidden rounded-2xl border border-[#BFDBFE] bg-white p-2.5 shadow-[0_20px_50px_-15px_rgba(37,99,235,0.2)]">
+                <div className="aspect-[4/5] w-full overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F1F5F9]">
+                  <img
+                    src="/images/arjun-profile.jpg"
+                    alt="Arjun Mallya V — Full Stack Developer and AI Automation Specialist"
+                    className="h-full w-full object-cover object-center"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+                <div className="mt-2.5 flex items-center justify-between px-1.5 pb-1">
+                  <div>
+                    <p className="text-sm font-semibold text-[#0F172A]">
+                      {SITE_CONFIG.name}
+                    </p>
+                    <p className="text-xs text-[#475569]">
+                      Full Stack &amp; AI Automation
+                    </p>
+                  </div>
+                  <span className="rounded-md border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-1 font-mono text-[11px] font-medium text-[#1D4ED8]">
+                    {SITE_CONFIG.location.split('·')[0].trim()}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

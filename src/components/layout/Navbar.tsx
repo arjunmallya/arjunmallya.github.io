@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { MagneticButton } from '@/components/ui/MagneticButton';
+import { Menu, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -22,9 +20,7 @@ export function Navbar() {
   const isHome = location.pathname === '/';
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 36);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
@@ -52,12 +48,21 @@ export function Navbar() {
           }
         });
       },
-      { rootMargin: '-40% 0px -45% 0px', threshold: 0.05 },
+      { rootMargin: '-38% 0px -48% 0px', threshold: 0.05 },
     );
 
     sectionEls.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [isHome, location.pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
 
   const scrollToSection = (id: string) => {
     setMobileOpen(false);
@@ -73,30 +78,28 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
+      <header className="sticky top-0 z-50 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
         <nav
           aria-label="Primary Navigation"
-          className={`mx-auto flex max-w-6xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-300 sm:px-5 ${
-            scrolled
-              ? 'surface-glass shadow-[0_16px_40px_-16px_rgba(0,0,0,0.85)]'
-              : 'border border-white/[0.06] bg-obsidian-950/45 backdrop-blur-md'
+          className={`mx-auto flex max-w-6xl items-center justify-between px-4 transition-all duration-200 sm:px-6 lg:px-8 ${
+            scrolled ? 'py-3' : 'py-4'
           }`}
         >
-          {/* Monogram & Wordmark */}
+          {/* Wordmark */}
           <button
             type="button"
             onClick={() => scrollToSection('home')}
-            className="group flex items-center gap-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-titanium-400"
+            className="group flex items-center gap-3 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] font-display text-xs font-bold tracking-tight text-titanium-300 transition-colors group-hover:border-titanium-400/50">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#2563EB] font-mono text-xs font-semibold text-white shadow-sm transition-colors group-hover:bg-[#1D4ED8]">
               AM
             </span>
-            <span className="hidden text-sm font-semibold tracking-tight text-bone-50 sm:inline">
+            <span className="text-sm font-semibold tracking-tight text-[#0F172A]">
               Arjun Mallya V
             </span>
           </button>
 
-          {/* Desktop Links */}
+          {/* Desktop Navigation Links */}
           <ul className="hidden items-center gap-1 md:flex">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
@@ -105,19 +108,12 @@ export function Navbar() {
                   <button
                     type="button"
                     onClick={() => scrollToSection(item.id)}
-                    className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-titanium-400 ${
+                    className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
                       isActive
-                        ? 'text-bone-50'
-                        : 'text-bone-400 hover:text-bone-100'
+                        ? 'bg-[#EFF6FF] text-[#1D4ED8] ring-1 ring-[#BFDBFE]'
+                        : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
                     }`}
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-active-pill"
-                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                        className="absolute inset-0 -z-10 rounded-full border border-white/10 bg-white/[0.07]"
-                      />
-                    )}
                     {item.label}
                   </button>
                 </li>
@@ -125,71 +121,47 @@ export function Navbar() {
             })}
           </ul>
 
-          {/* CTA + Mobile Menu Trigger */}
-          <div className="flex items-center gap-2">
-            <div className="hidden sm:block">
-              <MagneticButton
-                onClick={() => scrollToSection('contact')}
-                className="inline-flex items-center gap-1.5 rounded-full bg-bone-50 px-4 py-1.5 text-xs font-semibold text-obsidian-950 transition-colors hover:bg-titanium-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-titanium-400"
-              >
-                <span>Let&apos;s Talk</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </MagneticButton>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileOpen}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-bone-100 md:hidden"
-            >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
-          </div>
-        </nav>
-      </header>
-
-      {/* Mobile Fullscreen Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-obsidian-950/95 px-6 pb-10 pt-24 backdrop-blur-xl md:hidden"
+          {/* Mobile Trigger */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] md:hidden"
           >
-            <nav aria-label="Mobile Navigation">
-              <ul className="space-y-2">
-                {NAV_ITEMS.map((item, idx) => (
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </nav>
+
+        {/* Responsive Mobile Dropdown Menu */}
+        {mobileOpen && (
+          <div className="border-t border-[#E2E8F0] bg-white px-4 pb-6 pt-3 md:hidden">
+            <ul className="space-y-1">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
                   <li key={item.id}>
                     <button
                       type="button"
                       onClick={() => scrollToSection(item.id)}
-                      className="flex w-full items-center justify-between border-b border-white/10 py-4 text-left font-display text-2xl font-bold text-bone-50"
+                      className={`flex min-h-[44px] w-full items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-base font-medium transition-colors ${
+                        isActive
+                          ? 'border border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]'
+                          : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
+                      }`}
                     >
                       <span>{item.label}</span>
-                      <span className="font-mono text-xs text-bone-400">
-                        0{idx + 1}
-                      </span>
+                      {isActive && (
+                        <span className="h-2 w-2 rounded-full bg-[#2563EB]" />
+                      )}
                     </button>
                   </li>
-                ))}
-              </ul>
-            </nav>
-
-            <button
-              type="button"
-              onClick={() => scrollToSection('contact')}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-bone-50 py-3.5 text-sm font-semibold text-obsidian-950"
-            >
-              <span>Let&apos;s Talk</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </button>
-          </motion.div>
+                );
+              })}
+            </ul>
+          </div>
         )}
-      </AnimatePresence>
+      </header>
     </>
   );
 }

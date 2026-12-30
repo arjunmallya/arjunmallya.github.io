@@ -14,7 +14,6 @@ import { getProjectBySlug, PROJECTS } from '@/data/projects';
 import { SITE_CONFIG } from '@/data/profile';
 import { ArchitectureNode } from '@/types/portfolio';
 import { SeoHead } from '@/components/seo/SeoHead';
-import { ProjectMockup } from '@/components/projects/ProjectMockup';
 
 function layerBadge(layer: ArchitectureNode['layer']) {
   switch (layer) {
@@ -213,7 +212,6 @@ export function ProjectDetailPage() {
             </div>
           </div>
 
-          <ProjectMockup variant={currentTab.variant} />
         </section>
 
         {/* Problem Solved & Contribution */}

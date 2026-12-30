@@ -1,15 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, FolderGit2 } from 'lucide-react';
-import { ProjectCardItem, ProjectCategory } from '@/types/portfolio';
-
-type FilterOption = 'All' | ProjectCategory;
-
-const FILTERS: FilterOption[] = [
-  'All',
-  'AI Automation',
-  'Full Stack Development',
-];
+import { ProjectCardItem } from '@/types/portfolio';
 
 function resolveAssetUrl(path: string): string {
   if (!path) return '';
@@ -31,7 +23,6 @@ export function ProjectsSection() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
-  const [activeFilter, setActiveFilter] = useState<FilterOption>('All');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -65,59 +56,25 @@ export function ProjectsSection() {
     return () => controller.abort();
   }, []);
 
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === 'All') return projects;
-    return projects.filter((p) => p.category === activeFilter);
-  }, [projects, activeFilter]);
-
   return (
     <section
       id="projects"
       className="border-b border-[#E2E8F0] bg-white py-16 transition-colors duration-200 dark:border-[#1E293B] dark:bg-[#0B1120] sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header + Filter Switcher */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB] dark:text-[#60A5FA]">
-              02 / Selected Systems &amp; Products
-            </p>
-            <h2 className="font-editorial mt-3 text-3xl font-bold leading-[1.12] text-[#0F172A] dark:text-[#F8FAFC] sm:text-4xl lg:text-5xl">
-              Engineered for Real Operations.
-            </h2>
-            <p className="mt-4 text-base text-[#475569] dark:text-[#94A3B8]">
-              A curated showcase spanning AI automation platforms and full-stack
-              web applications—architected from problem discovery to production
-              deployment.
-            </p>
-          </div>
-
-          {/* Category Filter Pills */}
-          <div
-            role="tablist"
-            aria-label="Filter projects by category"
-            className="inline-flex flex-wrap gap-1.5 self-start rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1.5 dark:border-[#1E293B] dark:bg-[#0F172A]"
-          >
-            {FILTERS.map((filter) => {
-              const selected = activeFilter === filter;
-              return (
-                <button
-                  key={filter}
-                  role="tab"
-                  aria-selected={selected}
-                  type="button"
-                  onClick={() => setActiveFilter(filter)}
-                  className={`min-h-[38px] rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
-                    selected
-                      ? 'bg-[#2563EB] text-white shadow-sm'
-                      : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
-                  }`}
-                >
-                  {filter}
-                </button>
-              );
-            })}
-          </div>
+        {/* Section Header */}
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB] dark:text-[#60A5FA]">
+            02 / Selected Systems &amp; Products
+          </p>
+          <h2 className="font-editorial mt-3 text-3xl font-bold leading-[1.12] text-[#0F172A] dark:text-[#F8FAFC] sm:text-4xl lg:text-5xl">
+            Engineered for Real Operations.
+          </h2>
+          <p className="mt-4 text-base text-[#475569] dark:text-[#94A3B8]">
+            A curated showcase spanning AI automation platforms and full-stack
+            web applications—architected from problem discovery to production
+            deployment.
+          </p>
         </div>
 
         {/* Loading State */}
@@ -149,7 +106,7 @@ export function ProjectsSection() {
         {/* 3-Column Compact Clickable Project Cards Grid */}
         {!loading && !error && (
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project) => {
+            {projects.map((project) => {
               const isAi = project.category === 'AI Automation';
               const hasImageError = Boolean(failedImages[project.id]);
               const buttonText = project.buttonLabel || 'View Project';

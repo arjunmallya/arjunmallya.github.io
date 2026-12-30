@@ -1,5 +1,17 @@
 export type ProjectCategory = 'AI Automation' | 'Full Stack Development';
 
+export interface ProjectCardItem {
+  id: string;
+  name: string;
+  tagline?: string;
+  category: string;
+  description?: string;
+  image: string;
+  projectUrl: string;
+  buttonLabel?: string;
+  techStack?: string[];
+}
+
 export interface ArchitectureNode {
   id: string;
   label: string;

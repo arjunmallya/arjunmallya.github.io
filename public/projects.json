@@ -1,0 +1,62 @@
+[
+  {
+    "id": "wamsend",
+    "name": "Wamsend",
+    "tagline": "WhatsApp Business Automation SaaS",
+    "category": "AI Automation",
+    "description": "A multi-tenant WhatsApp Business API SaaS platform enabling businesses to automate customer conversations, broadcast structured template campaigns, and orchestrate lead qualification workflows.",
+    "image": "/images/wamsend.png",
+    "projectUrl": "https://wamsend.com",
+    "techStack": ["React", "TypeScript", "NestJS", "PostgreSQL","Prisma", "Redis"]
+  },
+  {
+    "id": "shrihanmart",
+    "name": "Shrihan Mart",
+    "tagline": "Supermart for Bengali Goods & Daily Groceries",
+    "category": "Ecommerce Platform",
+    "description": "A full-stack e-commerce platform for a supermart selling Bengali products and daily groceries, with inventory management, online ordering, and a seamless customer shopping experience.",
+    "image": "/images/shrihanmart.png",
+    "projectUrl": "https://shrihanmart.com",
+    "techStack": ["React", "TypeScript", "Express.js", "PostgreSQL"]
+  },
+  {
+    "id": "vineyard",
+    "name": "Stellar Vineyard",
+    "tagline": "Premium Wine Discovery & Estate Experiences",
+    "category": "Real Estate",
+    "description": "A refined real estate digital experience for premium vineyard properties, showcasing estate listings, property details, estate stories, and an elegant direct-to-consumer property discovery journey.",
+    "image": "/images/vineyard.jpg",
+    "projectUrl": "https://vineyard.stellarhomesdevelopers.com",
+    "techStack": ["React", "Next.js", "TypeScript", "Stripe"]
+  },
+  {
+    "id": "mulberry",
+    "name": "Stellar Mulberry",
+    "tagline": "Premium Real Estate Discovery & Property Management",
+    "category": "Real Estate",
+    "description": "A modern real estate platform for showcasing premium properties, exploring listings, managing enquiries, and providing buyers with a refined end-to-end property discovery experience.",
+    "image": "/images/mulberry.jpg",
+    "projectUrl": "https://mulberry.stellarhomesdevelopers.com",
+    "techStack": ["React" , "TypeScript"]
+  },
+  {
+    "id": "palmgrove",
+    "name": "Stellar Palmgrove",
+    "tagline": "Premium Real Estate Discovery & Property Management",
+    "category": "Real Estate",
+    "description": "A modern real estate platform for showcasing premium properties, exploring listings, managing enquiries, and providing buyers with a refined end-to-end property discovery experience.",
+    "image": "/images/palmgrove.jpg",
+    "projectUrl": "https://palmgrove.stellarhomesdevelopers.com",
+    "techStack": ["React" , "TypeScript"]
+  },
+  {
+    "id": "c4ar",
+    "name": "C4 Interiors & Architecture",
+    "tagline": "Premium Real Estate Discovery & Property Management",
+    "category": "Interiors & Architecture",
+    "description": "A modern real estate platform for showcasing premium properties, exploring listings, managing enquiries, and providing buyers with a refined end-to-end property discovery experience.",
+    "image": "/images/c4ar.jpg",
+    "projectUrl": "https://c4ar.in",
+    "techStack": ["React" , "TypeScript"]
+  }
+]
